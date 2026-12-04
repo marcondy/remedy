@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Remedy — AI Hack for Freedom IV Pitch</title>
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --bg-deep: #e8e2d6;
+      --ink: #1c2421;
+      --muted: #5a635e;
+      --teal: #0f6b5c;
+      --teal-soft: #d8ebe6;
+      --sand: #c4a574;
+      --danger: #8b3a2f;
+      --card: #fffcf7;
+      --line: #d5cec2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      height: 100%;
+      background: #0e1210;
+      color: var(--ink);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    }
+    .deck {
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+    .slide {
+      display: none;
+      height: 100%;
+      padding: clamp(1.5rem, 4vw, 3rem);
+      background:
+        radial-gradient(ellipse at top right, rgba(15,107,92,0.08), transparent 45%),
+        linear-gradient(160deg, var(--bg) 0%, var(--bg-deep) 100%);
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .slide.active { display: flex; }
+    .slide.dark {
+      background: linear-gradient(160deg, #14201c 0%, #0e1210 70%);
+      color: #f4f1ea;
+    }
+    .slide.dark .muted { color: #b7c0ba; }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.75rem;
+      color: var(--teal);
+      font-weight: 700;
+    }
+    .slide.dark .eyebrow { color: #7dcfbf; }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.08;
+      max-width: 18ch;
+      font-weight: 750;
+    }
+    h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      line-height: 1.15;
+      max-width: 28ch;
+    }
+    .muted { color: var(--muted); font-size: 1.05rem; line-height: 1.45; max-width: 50ch; }
+    .row {
+      display: flex;
+      gap: clamp(1rem, 3vw, 2rem);
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+    }
+    .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.85rem; }
+    .col.narrow { flex: 0.9; }
+    .col.wide { flex: 1.2; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
+    }
+    .slide.dark .card {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.1);
+      color: #f4f1ea;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+    }
+    .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.35rem; }
+    .slide.dark .label { color: #9aa79f; }
+    ul { padding-left: 1.1rem; }
+    li { margin: 0.35rem 0; line-height: 1.4; }
+    .phones {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      align-items: flex-end;
+      flex: 1;
+      min-height: 0;
+    }
+    .phones img {
+      height: min(68vh, 560px);
+      width: auto;
+      object-fit: contain;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+      background: #111;
+    }
+    .hero-img {
+      width: 100%;
+      height: min(42vh, 420px);
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+    }
+    .flow-img {
+      width: 100%;
+      max-height: min(48vh, 460px);
+      object-fit: contain;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 0.85rem;
+      font-weight: 650;
+    }
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .slide.dark .footer-bar { color: #9aa79f; }
+    .brand { font-weight: 700; color: var(--teal); }
+    .slide.dark .brand { color: #7dcfbf; }
+    .progress {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: rgba(255,255,255,0.08);
+      z-index: 20;
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      background: var(--teal);
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .nav-hint {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 21;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.55);
+      background: rgba(0,0,0,0.35);
+      padding: 0.4rem 0.65rem;
+      border-radius: 8px;
+    }
+    .quote {
+      font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+      line-height: 1.35;
+      max-width: 28ch;
+      font-weight: 650;
+    }
+    .compare td, .compare th {
+      text-align: left;
+      padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+    .compare th { color: var(--teal); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .tagline {
+      margin-top: 0.5rem;
+      font-size: 1.15rem;
+      font-weight: 650;
+      color: var(--teal);
+    }
+    @media (max-width: 900px) {
+      .row { flex-direction: column; }
+      .phones img { height: min(42vh, 380px); }
+      .grid-2 { grid-template-columns: 1fr; }
+      h1 { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+    <!-- 1 TITLE -->
+    <section class="slide dark active" data-title="Title">
+      <div>
+        <div class="eyebrow">AI Hack for Freedom IV · Presidio Bitcoin · SF</div>
+        <h1 style="max-width:14ch; margin-top:1rem;">Remedy</h1>
+        <p class="muted" style="margin-top:1rem; color:#b7c0ba;">
+          Sealed OTC surplus → AI standardizes → Nostr board → match the molecule → contact nearby.
+        </p>
+        <p style="margin-top:1.5rem;"><span class="pill">Captain: Marcel Younes · Pharmacist</span></p>
+      </div>
+      <div class="footer-bar">
+        <span class="brand">Remedy</span>
+        <span>Facebook finds a box. Remedy finds the molecule.</span>
+      </div>
+    </section>
+
+    <!-- 2 HOOK -->
+    <section class="slide" data-title="Hook">
+      <div>
+        <div class="eyebrow">01 · Hook</div>
+        <h2>Empty shelves. Full black markets.</h2>
+      </div>
+      <img class="hero-img" src="assets/medmesh-pitch-hook.jpg" alt="Empty shelves versus black market chats" />
+      <p class="muted">
+        Lebanon after 2019: pharmacies emptied. Mutual aid moved to Facebook — then Meta bans and fake-med sellers filled the gap.
+        Authoritarians and collapsing systems don’t only censor speech. They break access to basic care.
+      </p>
+      <div class="footer-bar"><span class="brand">Remedy</span><span>Lived wound · freedom / safety / life</span></div>
+    </section>
+
+    <!-- 3 PROBLEM -->
+    <section class="slide" data-title="Problem">
+      <div>
+        <div class="eyebrow">02 · Problem</div>
+        <h2>The network exists. The trust layer doesn’t.</h2>
+      </div>
+      <div class="row">
+        <div class="col">
+          <table class="compare card" style="width:100%; border-collapse:collapse;">
+            <thead>
+              <tr><th>What people do</th><th>What goes wrong</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Post “where is Panadol?” on FB/WA</td><td>Brand-literal search; misses generics</td></tr>
+              <tr><td>Share surplus packs</td><td>Opened packs, wrong strength, sales creep in</td></tr>
+              <tr><td>Trust group admins</td><td>FB bans; scammers infiltrate</td></tr>
+              <tr><td>Meet somehow</td><td>Home locations leak; no expiry rails</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="col narrow">
+          <div class="card">
+            <div class="label">Anti-pattern</div>
+            <p class="quote" style="max-width:16ch;">Don’t try to replace Facebook.</p>
+            <p class="muted" style="margin-top:0.75rem;">Formalize the trust layer Facebook refuses to own — and publish where Meta can’t delete the board.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar"><span class="brand">Remedy</span><span>Field lesson: liquidity ≠ safety</span></div>
+    </section>
+
+    <!-- 4 SOLUTION -->
+    <section class="slide" data-title="Solution">
+      <div>
+        <div class="eyebrow">03 · Solution</div>
+        <h2>Remedy — photo in, molecule out</h2>
+        <p class="tagline">Photo never goes on Nostr. AI extracts. Relays carry the offer.</p>
+      </div>
+      <img class="flow-img" src="assets/medmesh-flow-diagram.jpg" alt="Remedy product flow diagram" />
+      <div class="grid-2">
+        <div class="card">
+          <div class="label">Have</div>
+          <ul>
+            <li>One photo of sealed OTC</li>
+            <li>AI assesses + standardizes</li>
+            <li>Post / Retake only</li>
+            <li>Nostr text + NIP-40 expiry</li>
+            <li>Approximate area only</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="label">Need</div>
+          <ul>
+            <li>Type brand, generic, or photo</li>
+            <li>Match INN + strength + form</li>
+            <li>Radius filter from where you are</li>
+            <li>WhatsApp or in-app contact</li>
+            <li>Webapp — no install</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bar"><span class="brand">Remedy</span><span>Next.js webapp · Vercel · nostr-tools</span></div>
+    </section>
+
+    <!-- 5 TRUST -->
+    <section class="slide" data-title="Trust">
+      <div>
+        <div class="eyebrow">04 · Trust</div>
+        <h2>AI multiplies. Humans keep trust.</h2>
+      </div>
+      <div class="row">
+        <div class="col">
+          <div class="card">
+            <div class="label">PharmCheck</div>
+            <p><strong>Volunteer pharmacists</strong> verify equivalence: same active ingredient, strength, form. OTC gates and blocklists.</p>
+            <p class="muted" style="margin-top:0.5rem;">Shown as <code>marcel@remedy.app</code> — not raw npub.</p>
+          </div>
+          <div class="card">
+            <div class="label">MedCheck</div>
+            <p><strong>Volunteer MDs</strong> for short confirm / alternative when asked. Vetted by HRF or local orgs as <code>name@org</code>.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card">
+            <div class="label">Automatic safety</div>
+            <ul>
+              <li>Non-OTC / controlled → hard block</li>
+              <li>Opened / expired / low AI confidence → Retake</li>
+              <li>Free/gift only · public meetup language</li>
+              <li>Fuzzy map — never exact home pin</li>
+              <li>Listing expiry default 14 days</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar"><span class="brand">Remedy</span><span>Behind the Jersey pattern: AI gathers, humans verify</span></div>
+    </section>
+
+    <!-- 6 WEBAPP MOCKS -->
+    <section class="slide" data-title="Webapp">
+      <div>
+        <div class="eyebrow">05 · Webapp mocks</div>
+        <h2>Works on iOS &amp; Android in the browser</h2>
+        <p class="muted">Have → Need → Match. One URL. No App Store.</p>
+      </div>
+      <div class="phones">
+        <img src="assets/medmesh-have-screen.jpg" alt="Have screen mock" />
+        <img src="assets/medmesh-need-screen.jpg" alt="Need screen mock" />
+        <img src="assets/medmesh-match-screen.jpg" alt="Match screen mock" />
+      </div>
+      <div class="footer-bar"><span class="brand">Remedy</span><span>Deploy: Vercel · Stack: Next.js + Tailwind + nostr-tools</span></div>
+    </section>
+
+    <!-- 7 DEMO -->
+    <section class="slide" data-title="Demo">
+      <div>
+        <div class="eyebrow">06 · Demo path</div>
+        <h2>Panadol need → Febradol surplus</h2>
+      </div>
+      <div class="row">
+        <div class="col">
+          <div class="card">
+            <ol style="padding-left:1.2rem; line-height:1.55;">
+              <li>List sealed <strong>Febradol</strong> (photo → AI → Post) · Hamra-area circle</li>
+              <li>Need <strong>Panadol</strong> (type or scan) → <code>paracetamol 500 mg tablet</code></li>
+              <li>Match card: same molecule / strength / form · PharmCheck · ~few km</li>
+              <li>Contact → WhatsApp</li>
+              <li>Blocked listing → hard fail with reason</li>
+              <li>Expired NIP-40 listing → hidden</li>
+            </ol>
+          </div>
+        </div>
+        <div class="col narrow">
+          <img src="assets/medmesh-match-screen.jpg" alt="Match demo" style="width:100%; max-height:55vh; object-fit:contain; border-radius:16px;" />
+        </div>
+      </div>
+      <div class="footer-bar"><span class="brand">Remedy</span><span>Never cut this happy path</span></div>
+    </section>
+
+    <!-- 8 WHY US -->
+    <section class="slide" data-title="Why us">
+      <div>
+        <div class="eyebrow">07 · Why us</div>
+        <h2>Captain–product fit</h2>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="label">Unfair advantage</div>
+          <ul>
+            <li>Pharmacist — brand↔generic is the job</li>
+            <li>Lived 2019 bank + medicine collapse</li>
+            <li>Bitcoin du Liban + mutual-aid distribution path</li>
+            <li>Category white space vs past H4F winners</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="label">48h build</div>
+          <ul>
+            <li>Greenfield Next.js PWA on Vercel</li>
+            <li><code>formulary.json</code> + vision AI + nostr-tools</li>
+            <li>Steal Vexl meetup patterns only — no fork</li>
+            <li>OTC sealed free-only from day one</li>
+          </ul>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:0.5rem;">
+        Past winners owned speech, safety, education under bans, accountability.
+        Nobody owned basic care when the market and Meta fail. That’s our lane.
+      </p>
+      <div class="footer-bar"><span class="brand">Remedy</span><span>Impact · AI + human trust · shippable URL</span></div>
+    </section>
+
+    <!-- 9 CLOSE -->
+    <section class="slide dark" data-title="Close">
+      <div>
+        <div class="eyebrow">08 · Close</div>
+        <h1 style="max-width:16ch; margin-top:1rem;">Right to basic care shouldn’t depend on a brand name on an empty shelf.</h1>
+        <p class="muted" style="margin-top:1.25rem; color:#b7c0ba; max-width:42ch;">
+          Or a Facebook page Meta can delete. Remedy makes sealed equivalents findable — safely —
+          with pharmacist-verified trust and a censorship-resistant board.
+        </p>
+        <p style="margin-top:2rem; font-size:1.2rem; font-weight:700; color:#7dcfbf;">
+          Facebook finds a box. Remedy finds the molecule.
+        </p>
+      </div>
+      <div class="footer-bar">
+        <span class="brand">Remedy</span>
+        <span>Marcel Younes · AI Hack for Freedom IV</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="progress"><span id="bar"></span></div>
+  <div class="nav-hint">← → or click · F fullscreen</div>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const bar = document.getElementById("bar");
+    let i = 0;
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
+      bar.style.width = ((i + 1) / slides.length * 100) + "%";
+      document.title = "Remedy — " + (slides[i].dataset.title || "Pitch");
+    }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); show(i + 1); }
+      if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
+      if (e.key === "Home") show(0);
+      if (e.key === "End") show(slides.length - 1);
+      if (e.key === "f" || e.key === "F") {
+        if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+        else document.exitFullscreen?.();
+      }
+    });
+    document.getElementById("deck").addEventListener("click", (e) => {
+      if (e.target.closest("a, button")) return;
+      const mid = window.innerWidth / 2;
+      show(e.clientX > mid ? i + 1 : i - 1);
+    });
+    show(0);
+  </script>
+</body>
+</html>

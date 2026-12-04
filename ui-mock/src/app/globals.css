@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --mm-bg: #f5f5f7;
+  --mm-surface: #ffffff;
+  --mm-ink: #1d1d1f;
+  --mm-muted: #6e6e73;
+  --mm-line: rgba(0, 0, 0, 0.08);
+  --mm-blue: #0071e3;
+  --mm-blue-press: #0077ed;
+  --mm-green: #34c759;
+  --mm-orange: #ff9f0a;
+  --mm-red: #ff3b30;
+  --mm-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  --mm-shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.1);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  color: var(--mm-ink);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(0, 113, 227, 0.08), transparent 55%),
+    linear-gradient(180deg, #eef1f6 0%, var(--mm-bg) 40%, #ebebef 100%);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "SF Pro Text",
+    "Segoe UI",
+    sans-serif;
+  font-feature-settings: "kern";
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: rgba(0, 113, 227, 0.18);
+}
+
+@keyframes mm-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mm-pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes mm-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.mm-enter {
+  animation: mm-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.mm-enter-delay {
+  animation: mm-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.mm-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 9999px;
+  border: 2px solid rgba(0, 113, 227, 0.35);
+  animation: mm-pulse-ring 1.6s ease-out infinite;
+}
+
+.mm-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.04) 25%,
+    rgba(0, 0, 0, 0.08) 37%,
+    rgba(0, 0, 0, 0.04) 63%
+  );
+  background-size: 400% 100%;
+  animation: mm-shimmer 1.35s ease infinite;
+}
+
+/* Leaflet map fills its rounded parent */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  font: inherit;
+  background: #d7e4f0;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: var(--mm-shadow-lg);
+}
+
+.leaflet-tooltip {
+  border: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  box-shadow: var(--mm-shadow);
+}
+
+.leaflet-interactive.mm-map-marker,
+path.mm-map-marker {
+  outline: none;
+}
+
+.leaflet-container:focus,
+.leaflet-container .leaflet-interactive:focus {
+  outline: none;
+}
