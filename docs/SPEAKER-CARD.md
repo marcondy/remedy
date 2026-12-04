@@ -1,6 +1,7 @@
 # Rxemedy — Speaker Card (7‑minute Lewin pitch)
 
 **Live deck:** [`docs/pitch/index.html`](./pitch/index.html) ← → · `N` notes · `T` 7:00 timer · `F` fullscreen  
+**Full script (say aloud):** [`TALK-SCRIPT-7MIN.md`](./TALK-SCRIPT-7MIN.md)  
 **Brand:** [rxemedy.net](https://rxemedy.net) · blue `#0071e3` · Rx + mark  
 **Coaching spine:** [`LEWIN-COACHING-TRANSCRIPT.md`](./LEWIN-COACHING-TRANSCRIPT.md)  
 **Voice testimony:** [`VOICE-TESTIMONY.md`](./VOICE-TESTIMONY.md) + `docs/pitch/assets/voice-testimony.mp3`  
