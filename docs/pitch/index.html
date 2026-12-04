@@ -187,17 +187,15 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.75rem;
-      flex: 1;
-      min-height: 0;
       width: 100%;
-      align-content: stretch;
+      align-self: stretch;
     }
     .phones img, .shot {
       width: 100%;
-      height: 100%;
-      min-height: min(48vh, 460px);
-      max-height: min(58vh, 540px);
-      object-fit: contain;
+      aspect-ratio: 9 / 16;
+      height: auto;
+      max-height: min(62vh, 580px);
+      object-fit: cover;
       object-position: top center;
       border-radius: 18px;
       box-shadow: 0 18px 40px rgba(0,0,0,0.16);
@@ -210,9 +208,19 @@
       justify-content: flex-start;
       gap: 0.85rem;
     }
-    .row.equal > .col > .card,
+    .card.compact {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      height: auto;
+    }
+    .row.equal > .col > .card.fill,
     .row.equal > .col > .steps {
       flex: 1;
+    }
+    .row.share-row {
+      align-items: start;
+      gap: 1rem;
     }
     .shot-grid {
       display: grid;
@@ -224,9 +232,10 @@
     }
     .shot-grid img {
       width: 100%;
-      height: min(62vh, 600px);
-      min-height: 300px;
-      object-fit: contain;
+      aspect-ratio: 9 / 16;
+      height: auto;
+      max-height: min(62vh, 600px);
+      object-fit: cover;
       object-position: top center;
       border-radius: 16px;
       box-shadow: 0 12px 28px rgba(0,0,0,0.12);
@@ -537,14 +546,14 @@
         <div class="eyebrow">04 · Field proof · Share <span class="clock">1:55–2:20</span></div>
         <h2 style="margin-top:0.55rem;">And people have surplus — with nowhere to give it.</h2>
       </div>
-      <div class="row equal rise-2" style="align-items:stretch; min-height:0;">
+      <div class="row share-row rise-2">
         <div class="col" style="flex:1.05;">
-          <div class="card fill">
+          <div class="card compact">
             <div class="label">Voice testimony · translated</div>
             <p class="quote">
               “I couldn’t find medicine for my family — and at the same time I had so much unused medicine at home. Heart meds from Turkey, about <em>$200</em>. We looked for someone to take the surplus. Nobody would. This idea? Yes.”
             </p>
-            <div class="audio-box" style="margin-top:auto;">
+            <div class="audio-box">
               <button class="cta" type="button" id="playVoice">▶ Play Arabic original</button>
               <audio id="voice" preload="metadata" src="assets/voice-testimony.mp3"></audio>
             </div>
