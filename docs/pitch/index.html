@@ -3,139 +3,137 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Remedy — AI Hack for Freedom IV Pitch</title>
+  <title>Rxemedy — H4F IV · 7‑minute pitch</title>
+  <link rel="icon" href="assets/brand/icon.svg" type="image/svg+xml" />
   <style>
     :root {
-      --bg: #f4f1ea;
-      --bg-deep: #e8e2d6;
-      --ink: #1c2421;
-      --muted: #5a635e;
-      --teal: #0f6b5c;
-      --teal-soft: #d8ebe6;
-      --sand: #c4a574;
-      --danger: #8b3a2f;
-      --card: #fffcf7;
-      --line: #d5cec2;
+      --bg: #f2f2f7;
+      --bg-deep: #e8e8ed;
+      --ink: #1d1d1f;
+      --muted: #636366;
+      --line: rgba(0, 0, 0, 0.08);
+      --card: #ffffff;
+      --blue: #0071e3;
+      --blue-ink: #0066cc;
+      --blue-soft: #e3eefb;
+      --green: #30d158;
+      --green-ink: #248a3d;
+      --orange: #ff9f0a;
+      --dark: #0b0b0c;
+      --dark-card: #1c1c1e;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       height: 100%;
-      background: #0e1210;
+      background: var(--dark);
       color: var(--ink);
-      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      letter-spacing: -0.015em;
     }
-    .deck {
-      height: 100%;
-      overflow: hidden;
-      position: relative;
-    }
+    .deck { height: 100%; overflow: hidden; position: relative; }
     .slide {
       display: none;
       height: 100%;
-      padding: clamp(1.5rem, 4vw, 3rem);
-      background:
-        radial-gradient(ellipse at top right, rgba(15,107,92,0.08), transparent 45%),
-        linear-gradient(160deg, var(--bg) 0%, var(--bg-deep) 100%);
+      padding: clamp(1.25rem, 3.5vw, 2.75rem);
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.25rem;
+      gap: 1rem;
+      background:
+        radial-gradient(ellipse 70% 55% at 85% -10%, rgba(0,113,227,0.16), transparent 55%),
+        linear-gradient(165deg, var(--bg) 0%, var(--bg-deep) 100%);
+      position: relative;
+      overflow: hidden;
     }
     .slide.active { display: flex; }
     .slide.dark {
-      background: linear-gradient(160deg, #14201c 0%, #0e1210 70%);
-      color: #f4f1ea;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 0%, rgba(0,113,227,0.35), transparent 50%),
+        linear-gradient(160deg, #12141a 0%, var(--dark) 65%);
+      color: #f5f5f7;
     }
-    .slide.dark .muted { color: #b7c0ba; }
+    .slide.dark .muted { color: #a1a1a6; }
+    .slide.dark .eyebrow { color: #64b5ff; }
+    .slide.pulse-bg::before {
+      content: "";
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle at 30% 40%, rgba(0,113,227,0.18), transparent 40%);
+      animation: drift 12s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes drift {
+      from { transform: translate(-2%, -1%) scale(1); }
+      to { transform: translate(3%, 2%) scale(1.08); }
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pop {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .slide.active .rise { animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .slide.active .rise-2 { animation: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both; }
+    .slide.active .rise-3 { animation: rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    .slide.active .pop { animation: pop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .slide.pulse-bg::before { animation: none; }
+      .slide.active .rise, .slide.active .rise-2, .slide.active .rise-3, .slide.active .pop { animation: none; }
+    }
     .eyebrow {
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      font-size: 0.75rem;
-      color: var(--teal);
+      font-size: 0.72rem;
       font-weight: 700;
+      color: var(--blue);
     }
-    .slide.dark .eyebrow { color: #7dcfbf; }
+    .clock {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-left: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-ink);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .slide.dark .clock { background: rgba(64,156,255,0.18); color: #9ecfff; }
     h1 {
-      font-size: clamp(2rem, 5vw, 3.4rem);
-      line-height: 1.08;
-      max-width: 18ch;
+      font-size: clamp(2.2rem, 5.4vw, 3.8rem);
+      line-height: 1.05;
       font-weight: 750;
+      max-width: 16ch;
     }
     h2 {
-      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
-      line-height: 1.15;
-      max-width: 28ch;
+      font-size: clamp(1.7rem, 3.8vw, 2.7rem);
+      line-height: 1.12;
+      font-weight: 720;
+      max-width: 22ch;
     }
-    .muted { color: var(--muted); font-size: 1.05rem; line-height: 1.45; max-width: 50ch; }
-    .row {
+    .muted { color: var(--muted); font-size: 1.05rem; line-height: 1.45; max-width: 48ch; }
+    .brand-row {
       display: flex;
-      gap: clamp(1rem, 3vw, 2rem);
-      align-items: stretch;
-      flex: 1;
-      min-height: 0;
-    }
-    .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.85rem; }
-    .col.narrow { flex: 0.9; }
-    .col.wide { flex: 1.2; }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 1rem 1.15rem;
-    }
-    .slide.dark .card {
-      background: rgba(255,255,255,0.05);
-      border-color: rgba(255,255,255,0.1);
-      color: #f4f1ea;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      align-items: center;
       gap: 0.85rem;
     }
-    .label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.35rem; }
-    .slide.dark .label { color: #9aa79f; }
-    ul { padding-left: 1.1rem; }
-    li { margin: 0.35rem 0; line-height: 1.4; }
-    .phones {
-      display: flex;
-      gap: 0.75rem;
-      justify-content: center;
-      align-items: flex-end;
-      flex: 1;
-      min-height: 0;
-    }
-    .phones img {
-      height: min(68vh, 560px);
-      width: auto;
-      object-fit: contain;
-      border-radius: 18px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
-      background: #111;
-    }
-    .hero-img {
-      width: 100%;
-      height: min(42vh, 420px);
-      object-fit: cover;
-      border-radius: 18px;
-      border: 1px solid var(--line);
-    }
-    .flow-img {
-      width: 100%;
-      max-height: min(48vh, 460px);
-      object-fit: contain;
+    .brand-mark {
+      width: 52px; height: 52px;
       border-radius: 14px;
-      background: #fff;
-      border: 1px solid var(--line);
+      box-shadow: 0 10px 30px rgba(0,113,227,0.35);
     }
-    .pill {
-      display: inline-block;
-      padding: 0.3rem 0.7rem;
-      border-radius: 999px;
-      background: var(--teal-soft);
-      color: var(--teal);
-      font-size: 0.85rem;
-      font-weight: 650;
+    .wordmark {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      color: var(--blue);
     }
+    .wordmark .x { color: #000; }
+    .slide.dark .wordmark .x { color: #fff; }
+    .tagline { font-size: 1.25rem; font-weight: 650; margin-top: 0.35rem; }
     .footer-bar {
       display: flex;
       justify-content: space-between;
@@ -143,242 +141,463 @@
       gap: 1rem;
       font-size: 0.85rem;
       color: var(--muted);
+      position: relative;
+      z-index: 2;
     }
-    .slide.dark .footer-bar { color: #9aa79f; }
-    .brand { font-weight: 700; color: var(--teal); }
-    .slide.dark .brand { color: #7dcfbf; }
+    .slide.dark .footer-bar { color: #8e8e93; }
+    .brand-foot { font-weight: 700; color: var(--blue); }
+    .slide.dark .brand-foot { color: #64b5ff; }
+    .row {
+      display: flex;
+      gap: clamp(0.9rem, 2.5vw, 1.75rem);
+      align-items: stretch;
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.8rem; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 1rem 1.15rem;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.05);
+    }
+    .slide.dark .card {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.1);
+      color: #f5f5f7;
+      box-shadow: none;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    .label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.35rem;
+      font-weight: 700;
+    }
+    .slide.dark .label { color: #98989f; }
+    ol, ul { padding-left: 1.15rem; }
+    li { margin: 0.35rem 0; line-height: 1.4; }
+    .phones {
+      display: flex;
+      gap: 0.65rem;
+      justify-content: center;
+      align-items: flex-end;
+      flex: 1;
+      min-height: 0;
+    }
+    .phones img, .shot {
+      height: min(58vh, 520px);
+      width: auto;
+      max-width: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.16);
+      background: #111;
+    }
+    .shot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      flex: 1;
+      min-height: 0;
+    }
+    .shot-grid img {
+      width: 100%;
+      height: 100%;
+      min-height: 180px;
+      max-height: min(42vh, 360px);
+      object-fit: cover;
+      object-position: top;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+      transition: transform 0.35s ease;
+    }
+    .slide.active .shot-grid img:nth-child(1) { animation: rise 0.5s ease both; }
+    .slide.active .shot-grid img:nth-child(2) { animation: rise 0.55s ease 0.05s both; }
+    .slide.active .shot-grid img:nth-child(3) { animation: rise 0.6s ease 0.1s both; }
+    .slide.active .shot-grid img:nth-child(4) { animation: rise 0.65s ease 0.15s both; }
+    .quote {
+      font-size: clamp(1.15rem, 2.3vw, 1.7rem);
+      line-height: 1.35;
+      font-weight: 650;
+      max-width: 34ch;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue-ink);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .slide.dark .pill { background: rgba(64,156,255,0.18); color: #9ecfff; }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      box-shadow: 0 12px 30px rgba(0,113,227,0.35);
+      border: none;
+      cursor: pointer;
+    }
+    .cta.secondary {
+      background: rgba(255,255,255,0.12);
+      box-shadow: none;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .big-url {
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 750;
+      color: var(--blue);
+      letter-spacing: -0.03em;
+    }
+    .slide.dark .big-url { color: #64b5ff; }
     .progress {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      height: 3px;
-      background: rgba(255,255,255,0.08);
-      z-index: 20;
+      position: fixed; bottom: 0; left: 0; right: 0; height: 4px;
+      background: rgba(255,255,255,0.08); z-index: 40;
     }
     .progress > span {
-      display: block;
-      height: 100%;
-      background: var(--teal);
-      width: 0%;
-      transition: width 0.2s ease;
+      display: block; height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--blue), #5ac8fa);
+      transition: width 0.25s ease;
     }
     .nav-hint {
+      position: fixed; right: 1rem; bottom: 1rem; z-index: 41;
+      font-size: 0.72rem; color: rgba(255,255,255,0.55);
+      background: rgba(0,0,0,0.4); padding: 0.4rem 0.65rem; border-radius: 8px;
+    }
+    .notes {
+      display: none;
       position: fixed;
-      right: 1rem;
-      bottom: 1rem;
-      z-index: 21;
-      font-size: 0.75rem;
-      color: rgba(255,255,255,0.55);
+      left: 1rem; bottom: 1.5rem;
+      max-width: min(420px, 42vw);
+      z-index: 42;
+      background: rgba(20,20,22,0.92);
+      color: #f5f5f7;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 0.85rem 1rem;
+      font-size: 0.86rem;
+      line-height: 1.4;
+      backdrop-filter: blur(10px);
+    }
+    .notes.show { display: block; }
+    .notes strong { color: #64b5ff; }
+    .timer {
+      position: fixed; top: 0.75rem; right: 0.85rem; z-index: 41;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem; font-weight: 700;
+      color: rgba(255,255,255,0.7);
       background: rgba(0,0,0,0.35);
-      padding: 0.4rem 0.65rem;
-      border-radius: 8px;
+      border-radius: 999px;
+      padding: 0.35rem 0.7rem;
     }
-    .quote {
-      font-size: clamp(1.3rem, 2.6vw, 1.9rem);
-      line-height: 1.35;
-      max-width: 28ch;
-      font-weight: 650;
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
     }
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.75rem;
+      align-items: start;
+      margin: 0;
+      padding: 0.75rem 0.85rem;
+      border-radius: 16px;
+      background: rgba(0,113,227,0.06);
+    }
+    .slide.dark .steps li { background: rgba(255,255,255,0.06); }
+    .steps li::before {
+      content: counter(step);
+      width: 1.6rem; height: 1.6rem;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 750;
+      display: grid; place-items: center;
+    }
+    .audio-box {
+      display: flex; align-items: center; gap: 0.85rem; flex-wrap: wrap;
+      margin-top: 0.75rem;
+    }
+    audio { width: min(420px, 100%); height: 36px; }
     .compare td, .compare th {
-      text-align: left;
-      padding: 0.55rem 0.7rem;
-      border-bottom: 1px solid var(--line);
-      vertical-align: top;
-      font-size: 0.95rem;
+      text-align: left; padding: 0.55rem 0.7rem;
+      border-bottom: 1px solid var(--line); vertical-align: top; font-size: 0.95rem;
     }
-    .compare th { color: var(--teal); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
-    .tagline {
-      margin-top: 0.5rem;
-      font-size: 1.15rem;
-      font-weight: 650;
-      color: var(--teal);
+    .compare th { color: var(--blue); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .slide.dark .compare td, .slide.dark .compare th { border-color: rgba(255,255,255,0.1); }
+    .kpi {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 750;
+      letter-spacing: -0.04em;
+      color: var(--blue);
     }
+    .slide.dark .kpi { color: #64b5ff; }
     @media (max-width: 900px) {
       .row { flex-direction: column; }
-      .phones img { height: min(42vh, 380px); }
-      .grid-2 { grid-template-columns: 1fr; }
+      .grid-2, .grid-3, .shot-grid { grid-template-columns: 1fr 1fr; }
+      .phones img, .shot { height: min(36vh, 320px); }
       h1 { max-width: none; }
+      .notes { max-width: calc(100vw - 2rem); }
     }
   </style>
 </head>
 <body>
+  <div class="timer" id="timer" title="Press T to start/reset 7:00 clock">7:00</div>
   <div class="deck" id="deck">
-    <!-- 1 TITLE -->
-    <section class="slide dark active" data-title="Title">
-      <div>
-        <div class="eyebrow">AI Hack for Freedom IV · Presidio Bitcoin · SF</div>
-        <h1 style="max-width:14ch; margin-top:1rem;">Remedy</h1>
-        <p class="muted" style="margin-top:1rem; color:#b7c0ba;">
-          Sealed OTC surplus → AI standardizes → Nostr board → match the molecule → contact nearby.
+
+    <!-- 0 TITLE -->
+    <section class="slide dark active pulse-bg" data-title="Title" data-notes="Open with brand. Pause. You’re Marcel, pharmacist. 7 minutes. Demo is half the clock.">
+      <div class="rise">
+        <div class="eyebrow">AI Hack for Freedom IV · Presidio Bitcoin · SF <span class="clock">0:00–0:15</span></div>
+        <div class="brand-row" style="margin-top:1.4rem;">
+          <img class="brand-mark" src="assets/brand/icon.svg" alt="Rxemedy" />
+          <div>
+            <div class="wordmark">R<span class="x">x</span>emedy</div>
+            <div class="tagline">Medicine, shared in a crisis.</div>
+          </div>
+        </div>
+        <p class="muted" style="margin-top:1.25rem; max-width:40ch;">
+          Sealed surplus → AI check → board nobody can delete → match the molecule → contact nearby.
         </p>
-        <p style="margin-top:1.5rem;"><span class="pill">Captain: Marcel Younes · Pharmacist</span></p>
+        <p style="margin-top:1.5rem;"><span class="pill">Captain Marcel Younes · Pharmacist</span></p>
       </div>
       <div class="footer-bar">
-        <span class="brand">Remedy</span>
+        <span class="brand-foot">rxemedy.net</span>
         <span>Facebook finds a box. Remedy finds the molecule.</span>
       </div>
     </section>
 
-    <!-- 2 BACKGROUND (Lewin formula) -->
-    <section class="slide" data-title="Background">
-      <div>
-        <div class="eyebrow">01 · Background</div>
-        <h2>When a country breaks down, normal things stop working.</h2>
+    <!-- 1 BACKGROUND -->
+    <section class="slide pulse-bg" data-title="Background" data-notes="Lewin Block 1. Start crazy → meds. “When a country breaks down, normal things stop working. I’m a pharmacist — massive drug shortages.”">
+      <div class="rise">
+        <div class="eyebrow">01 · Background · 25% <span class="clock">0:15–0:55</span></div>
+        <h2 style="margin-top:0.6rem;">When a country breaks down, normal things stop working.</h2>
       </div>
-      <img class="hero-img" src="assets/medmesh-pitch-hook.jpg" alt="Empty shelves versus black market chats" />
-      <p class="muted">
-        I’m a pharmacist. In Lebanon we had <strong>massive drug shortages</strong>.
-        People already message me about medicine problems — brand↔generic is the job.
-      </p>
-      <div class="footer-bar"><span class="brand">Remedy</span><span>Start with the breakdown · then why the shortage</span></div>
-    </section>
-
-    <!-- 3 WHY SHORTAGE → leads to solution -->
-    <section class="slide" data-title="Why shortage">
-      <div>
-        <div class="eyebrow">02 · Why the shortage</div>
-        <h2>Supply chains break. Pharmacies empty. Surplus traps at home.</h2>
-      </div>
-      <div class="row">
+      <div class="row rise-2">
         <div class="col">
           <div class="card">
-            <ol style="padding-left:1.2rem; line-height:1.55;">
-              <li>Country breaks down</li>
-              <li><strong>Medicine supply chains get interrupted</strong></li>
-              <li>Pharmacies can’t restock — many close or sit empty</li>
-              <li>Fear → stockpiling → sealed surplus in cabinets</li>
-              <li>Mutual aid on FB/WA → Meta bans → black markets &amp; fakes</li>
-            </ol>
+            <div class="label">Lebanon collapse</div>
+            <p class="quote" style="max-width:18ch;">Banks. Imports. Trust. Then the pharmacies.</p>
+            <p class="muted" style="margin-top:0.75rem;">I’m a pharmacist. People already message me about medicine problems — brand ↔ generic is the job.</p>
           </div>
         </div>
-        <div class="col narrow">
-          <div class="card">
-            <div class="label">What people do</div>
-            <table class="compare" style="width:100%; border-collapse:collapse;">
-              <tbody>
-                <tr><td>Post “where is Panadol?”</td><td>Misses generics</td></tr>
-                <tr><td>Share surplus packs</td><td>Opened / wrong strength</td></tr>
-                <tr><td>Trust group admins</td><td>Bans + scammers</td></tr>
-              </tbody>
-            </table>
-            <p class="tagline" style="margin-top:1rem;">This leads to the solution.</p>
+        <div class="col">
+          <div class="card" style="flex:1; background:linear-gradient(160deg,#e3eefb,#fff);">
+            <div class="label">The lived fact</div>
+            <div class="kpi">Massive drug shortages</div>
+            <p class="muted" style="margin-top:0.75rem;">Not a UX problem. A broken country making care disappear from shelves.</p>
           </div>
         </div>
       </div>
-      <div class="footer-bar"><span class="brand">Remedy</span><span>Coach: talk about why — then introduce the fix</span></div>
+      <div class="footer-bar"><span class="brand-foot">Rxemedy</span><span>Coach: start with the breakdown</span></div>
     </section>
 
-    <!-- 4 INTRODUCE REMEDY -->
-    <section class="slide" data-title="Introduce">
-      <div>
-        <div class="eyebrow">03 · Introduce</div>
-        <h2>Introducing Remedy — it solves this problem</h2>
-        <p class="tagline">Photo never goes on Nostr. AI extracts the molecule. Relays carry the offer.</p>
+    <!-- 2 WHY SHORTAGE -->
+    <section class="slide" data-title="Why shortage" data-notes="Why specifically: supply chains interrupted → pharmacies empty → fear stockpiling → surplus trapped → FB/WA → bans → fakes. This leads to the solution.">
+      <div class="rise">
+        <div class="eyebrow">02 · Why the shortage <span class="clock">0:55–1:35</span></div>
+        <h2 style="margin-top:0.55rem;">Supply chains break. Shelves empty. Surplus traps at home.</h2>
       </div>
-      <img class="flow-img" src="assets/medmesh-flow-diagram.jpg" alt="Remedy product flow diagram" />
-      <div class="grid-2">
+      <div class="row rise-2">
+        <div class="col">
+          <ol class="steps">
+            <li><div><strong>Country breaks down</strong><div class="muted">Currency, imports, institutions fail</div></div></li>
+            <li><div><strong>Medicine supply chains get interrupted</strong><div class="muted">Pharmacies can’t restock — many sit empty</div></div></li>
+            <li><div><strong>Fear → stockpiling</strong><div class="muted">Sealed surplus locked in cabinets</div></div></li>
+            <li><div><strong>Mutual aid → Meta bans → black markets</strong><div class="muted">Brand search misses the molecule</div></div></li>
+          </ol>
+        </div>
+        <div class="col">
+          <div class="card" style="flex:1;">
+            <div class="label">Causal punch</div>
+            <p class="quote">Crisis breaks the supply chain → fear fills cabinets → neighbors search WhatsApp for a brand name.</p>
+            <p class="muted" style="margin-top:1rem;">That leads to Remedy.</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar"><span class="brand-foot">Rxemedy</span><span>Lewin: uncover the problem → lead to the solution</span></div>
+    </section>
+
+    <!-- 3 NEED TESTIMONY -->
+    <section class="slide" data-title="Need testimony" data-notes="Show real WhatsApp asks. Ditropan out of stock. Salbutamol price. Cynt blood pressure. Civil-defense group: where can we find this? Qualify the problem.">
+      <div class="rise">
+        <div class="eyebrow">03 · Field proof · Need <span class="clock">1:35–1:55</span></div>
+        <h2 style="margin-top:0.55rem;">People already beg for meds on WhatsApp.</h2>
+        <p class="muted">Real chats. Real shortages. No board that survives a ban.</p>
+      </div>
+      <div class="shot-grid rise-2">
+        <img src="assets/testimony/IMG-20261203-WA0120.jpg" alt="WhatsApp: is Detroban still out of stock?" />
+        <img src="assets/testimony/IMG-20261203-WA0119.jpg" alt="WhatsApp: asking for Ditropan oxybutynin" />
+        <img src="assets/testimony/IMG-20261203-WA0136.jpg" alt="Group: where can we find Cynt moxonidine?" />
+        <img src="assets/testimony/IMG-20261203-WA0132.jpg" alt="Group: any idea if this medication is available" />
+      </div>
+      <div class="footer-bar"><span class="brand-foot">Rxemedy</span><span>“وين ممكن نلاقي هيدا الدوا؟” — Where can we find this medicine?</span></div>
+    </section>
+
+    <!-- 4 SHARE VOICE TESTIMONY -->
+    <section class="slide dark pulse-bg" data-title="Share testimony" data-notes="Play audio if room allows (~40s) or paraphrase. Surplus side: loved the idea, $200 heart meds from Turkey, couldn’t find anyone to take them.">
+      <div class="rise">
+        <div class="eyebrow">04 · Field proof · Share <span class="clock">1:55–2:20</span></div>
+        <h2 style="margin-top:0.55rem;">And people have surplus — with nowhere to give it.</h2>
+      </div>
+      <div class="row rise-2">
+        <div class="col">
+          <div class="card">
+            <div class="label">Voice testimony · translated</div>
+            <p class="quote" style="max-width:32ch;">
+              “I couldn’t find medicine for my family — and at the same time I had so much unused medicine at home. Heart meds from Turkey, about <em>$200</em>. We looked for someone to take the surplus. Nobody would. This idea? Yes.”
+            </p>
+            <div class="audio-box">
+              <button class="cta" type="button" id="playVoice">▶ Play Arabic original</button>
+              <audio id="voice" preload="metadata" src="assets/voice-testimony.mp3"></audio>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="phones" style="justify-content:flex-start; gap:0.75rem;">
+            <img class="shot" src="assets/testimony/IMG-20261203-WA0124.jpg" alt="Janumet pack shared in chat" />
+            <img class="shot" src="assets/testimony/IMG-20261203-WA0121.jpg" alt="Asking for Salbutamol inhaler" />
+          </div>
+        </div>
+      </div>
+      <div class="footer-bar"><span class="brand-foot">rxemedy.net</span><span>Surplus trapped · need searching · same crisis</span></div>
+    </section>
+
+    <!-- 5 INTRODUCE -->
+    <section class="slide" data-title="Introduce" data-notes="One breath: Introducing Remedy — it solves this. Photo sealed pack → AI → Nostr board → molecule match → contact. Fuzzy area. Pharmacist trust.">
+      <div class="rise">
+        <div class="eyebrow">05 · Introduce <span class="clock">2:20–2:45</span></div>
+        <h2 style="margin-top:0.55rem;">Introducing Remedy — it solves this problem</h2>
+        <p class="muted" style="margin-top:0.4rem;">Photo never goes on the board. AI extracts the molecule. Relays carry the offer. Nobody can delete it.</p>
+      </div>
+      <div class="grid-2 rise-2" style="flex:1; align-content:center;">
         <div class="card">
           <div class="label">Have</div>
           <ul>
-            <li>One photo of sealed OTC</li>
-            <li>AI assesses + standardizes</li>
-            <li>Post / Retake only</li>
-            <li>Nostr text + expiry · fuzzy area</li>
+            <li>Snap a sealed pack</li>
+            <li>AI checks: sealed · unused · OTC gates</li>
+            <li>Publish text listing + expiry</li>
+            <li>Your city — never your address</li>
           </ul>
         </div>
         <div class="card">
           <div class="label">Need</div>
           <ul>
             <li>Type brand, generic, or photo</li>
-            <li>Match INN + strength + form</li>
-            <li>WhatsApp or in-app contact</li>
-            <li>PharmCheck as <code>name@org</code></li>
+            <li>Match molecule + strength + form</li>
+            <li>Private contact nearby</li>
+            <li>Pharmacists vouch · human trust</li>
           </ul>
         </div>
       </div>
-      <div class="footer-bar"><span class="brand">Remedy</span><span>Then describe what they’re about to see</span></div>
+      <div class="footer-bar">
+        <span class="brand-foot">rxemedy.net</span>
+        <span>Secure · private · anonymous · not for sale</span>
+      </div>
     </section>
 
-    <!-- 5 PREVIEW -->
-    <section class="slide" data-title="Preview">
-      <div>
-        <div class="eyebrow">04 · Preview</div>
-        <h2>What you’re about to see</h2>
-        <p class="muted">Watch for molecule match — not brand search.</p>
+    <!-- 6 PREVIEW -->
+    <section class="slide dark" data-title="Preview" data-notes="Describe what they’re about to see BEFORE demo. Febradol surplus → Panadol need → molecule match → contact.">
+      <div class="rise">
+        <div class="eyebrow">06 · Preview <span class="clock">2:45–3:00</span></div>
+        <h2 style="margin-top:0.55rem;">What you’re about to see</h2>
+        <p class="muted" style="margin-top:0.5rem;">Watch for molecule match — not brand search.</p>
       </div>
-      <div class="phones">
-        <img src="assets/medmesh-have-screen.jpg" alt="Have screen mock" />
-        <img src="assets/medmesh-need-screen.jpg" alt="Need screen mock" />
-        <img src="assets/medmesh-match-screen.jpg" alt="Match screen mock" />
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <div class="label">Path</div>
-          <p>List sealed <strong>Febradol</strong> with one photo → need <strong>Panadol</strong> by name → match on paracetamol → contact without an exact home pin.</p>
-        </div>
-        <div class="card">
-          <div class="label">Trust</div>
-          <p>AI multiplies. Volunteer pharmacists keep equivalence. Automatic blocks for non-OTC, opened packs, low confidence.</p>
-        </div>
-      </div>
-      <div class="footer-bar"><span class="brand">Remedy</span><span>Next: show the thing live</span></div>
+      <ol class="steps rise-2" style="max-width:52rem;">
+        <li><div>List sealed <strong>Febradol</strong> with one photo · fuzzy area</div></li>
+        <li><div>Need <strong>Panadol</strong> by name → normalize to paracetamol</div></li>
+        <li><div>Match on molecule · strength · form · distance</div></li>
+        <li><div>Open contact — without an exact home pin</div></li>
+      </ol>
+      <div class="footer-bar"><span class="brand-foot">Rxemedy</span><span>Coach: describe, then show</span></div>
     </section>
 
-    <!-- 6 DEMO -->
-    <section class="slide" data-title="Demo">
-      <div>
-        <div class="eyebrow">05 · Demo · 50% of the clock</div>
-        <h2>Panadol need → Febradol surplus</h2>
+    <!-- 7 DEMO -->
+    <section class="slide pulse-bg" data-title="Demo" data-notes="DEMO = 50% of clock (~3:00–5:30). Open live URL. Do only the happy path. Do not narrate the whole product again.">
+      <div class="rise">
+        <div class="eyebrow">07 · Live demo · 50% of the clock <span class="clock">3:00–5:30</span></div>
+        <h2 style="margin-top:0.55rem;">Panadol need → Febradol surplus</h2>
       </div>
-      <div class="row">
+      <div class="row rise-2">
         <div class="col">
-          <div class="card">
-            <ol style="padding-left:1.2rem; line-height:1.55;">
-              <li>List sealed <strong>Febradol</strong> (photo → AI → Post) · fuzzy area</li>
-              <li>Need <strong>Panadol</strong> (type or scan) → <code>paracetamol 500 mg tablet</code></li>
-              <li>Match card: same molecule / strength / form · PharmCheck · distance</li>
-              <li>Contact → WhatsApp or in-app</li>
-              <li>Blocked listing → hard fail with reason</li>
+          <div class="card" style="flex:1;">
+            <div class="label">Demo beats — only these</div>
+            <ol class="steps">
+              <li><div>Open <strong>rxemedy.net</strong></div></li>
+              <li><div>Have: photo → AI → Post</div></li>
+              <li><div>Need: type Panadol → match</div></li>
+              <li><div>Contact nearby</div></li>
+              <li><div>Blocked listing fails (safety)</div></li>
             </ol>
+            <a class="cta" href="https://rxemedy.net" target="_blank" rel="noopener">Open live site →</a>
           </div>
         </div>
-        <div class="col narrow">
-          <img src="assets/medmesh-match-screen.jpg" alt="Match demo" style="width:100%; max-height:55vh; object-fit:contain; border-radius:16px;" />
+        <div class="col">
+          <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(165deg,#0b0b0c,#1c1c1e); color:#f5f5f7; border:none;">
+            <div class="label" style="color:#98989f;">Stage cue</div>
+            <p class="quote" style="color:#fff; max-width:14ch;">Stop talking. Show the thing.</p>
+            <p style="margin-top:1rem; color:#a1a1a6;">Lewin’s rule: under-practiced demos lose. Protect this block.</p>
+          </div>
         </div>
       </div>
-      <div class="footer-bar"><span class="brand">Remedy</span><span>Never cut this happy path</span></div>
+      <div class="footer-bar"><span class="brand-foot">rxemedy.net</span><span>Never cut the happy path</span></div>
     </section>
 
-    <!-- 7 REPEAT -->
-    <section class="slide" data-title="Repeat">
-      <div>
-        <div class="eyebrow">06 · Repeat</div>
-        <h2>What you just saw</h2>
+    <!-- 8 REPEAT -->
+    <section class="slide dark pulse-bg" data-title="Repeat" data-notes="REPEAT. REPEAT. Person without access now connected to sealed surplus of same molecule. Board Meta can’t delete.">
+      <div class="rise">
+        <div class="eyebrow">08 · Repeat <span class="clock">5:30–5:55</span></div>
+        <h1 style="max-width:18ch; margin-top:1rem;">What you just saw</h1>
       </div>
-      <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
-        <p class="quote" style="max-width:32ch;">
-          A person who didn’t have access to this medicine is now connected to someone with sealed surplus of the same molecule.
+      <div class="card rise-2" style="max-width:40rem;">
+        <p class="quote" style="max-width:34ch;">
+          A person who didn’t have access is now connected to someone with sealed surplus of the <strong>same molecule</strong>.
         </p>
-        <p class="muted" style="margin-top:1.25rem;">
-          Board Meta can’t delete. Fuzzy area — not a home pin. Pharmacist in the trust loop. Molecule — not brand.
+        <p class="muted" style="margin-top:1rem;">
+          Board Meta can’t delete. City — not a home pin. Pharmacist in the trust loop. Molecule — not brand.
         </p>
       </div>
-      <div class="footer-bar"><span class="brand">Remedy</span><span>Coach: “Repeat. Repeat.” Then say why it matters</span></div>
+      <div class="footer-bar"><span class="brand-foot">Rxemedy</span><span>Coach: “Repeat. Repeat.” Then why it matters</span></div>
     </section>
 
-    <!-- 8 WHY + FUTURE (end only) -->
-    <section class="slide" data-title="Why + future">
-      <div>
-        <div class="eyebrow">07 · Why it matters · then future</div>
-        <h2>Care is a freedom rail — and this board can grow</h2>
+    <!-- 9 WHY + FUTURE -->
+    <section class="slide" data-title="Why + future" data-notes="Why HR first. Future ONLY at end: MoH / non-profit cross-country. Then close line.">
+      <div class="rise">
+        <div class="eyebrow">09 · Why it matters · then future <span class="clock">5:55–6:40</span></div>
+        <h2 style="margin-top:0.55rem;">Care is a freedom rail — and this board can grow</h2>
       </div>
-      <div class="grid-2">
+      <div class="grid-2 rise-2" style="flex:1; align-content:center;">
         <div class="card">
           <div class="label">Why it matters</div>
           <ul>
             <li>Basic medicine is a human right</li>
             <li>Collapse breaks the system — not the right</li>
             <li>Protect care like speech and money</li>
-            <li>Captain fit: pharmacist · lived shortage</li>
+            <li>Captain fit: pharmacist · lived shortage · people already ask</li>
           </ul>
         </div>
         <div class="card">
@@ -391,58 +610,116 @@
           </ul>
         </div>
       </div>
-      <p class="muted">Show what you accomplished first. Expansion comes last — per coaching call.</p>
-      <div class="footer-bar"><span class="brand">Remedy</span><span>MoH / cross-country = end of talk, not the middle</span></div>
+      <div class="footer-bar"><span class="brand-foot">Rxemedy</span><span>Expansion last — per coaching call</span></div>
     </section>
 
-    <!-- 9 CLOSE -->
-    <section class="slide dark" data-title="Close">
-      <div>
-        <div class="eyebrow">08 · Close</div>
+    <!-- 10 CLOSE -->
+    <section class="slide dark pulse-bg" data-title="Close" data-notes="Close line. Thank you. Leave rxemedy.net on screen.">
+      <div class="rise">
+        <div class="eyebrow">10 · Close <span class="clock">6:40–7:00</span></div>
         <h1 style="max-width:16ch; margin-top:1rem;">Right to basic care shouldn’t depend on a brand name on an empty shelf.</h1>
-        <p class="muted" style="margin-top:1.25rem; color:#b7c0ba; max-width:42ch;">
+        <p class="muted" style="margin-top:1.1rem; max-width:40ch;">
           Or a Facebook page Meta can delete. Remedy makes sealed equivalents findable — safely —
-          with pharmacist-verified trust and a censorship-resistant board.
+          with pharmacist-verified trust and a board nobody can erase.
         </p>
-        <p style="margin-top:2rem; font-size:1.2rem; font-weight:700; color:#7dcfbf;">
+        <p style="margin-top:1.75rem; font-size:1.35rem; font-weight:750; color:#64b5ff;">
           Facebook finds a box. Remedy finds the molecule.
         </p>
+        <p class="big-url" style="margin-top:1.5rem;">rxemedy.net</p>
       </div>
       <div class="footer-bar">
-        <span class="brand">Remedy</span>
+        <span class="brand-foot">R<span style="color:#fff">x</span>emedy</span>
         <span>Marcel Younes · AI Hack for Freedom IV</span>
       </div>
     </section>
   </div>
 
   <div class="progress"><span id="bar"></span></div>
-  <div class="nav-hint">← → or click · F fullscreen</div>
+  <div class="nav-hint">← → · N notes · T timer · F fullscreen · Space</div>
+  <aside class="notes" id="notes"></aside>
 
   <script>
     const slides = [...document.querySelectorAll(".slide")];
     const bar = document.getElementById("bar");
+    const notesEl = document.getElementById("notes");
+    const timerEl = document.getElementById("timer");
+    const voice = document.getElementById("voice");
+    const playBtn = document.getElementById("playVoice");
     let i = 0;
+    let notesOn = false;
+    let timerStart = null;
+    let timerRAF = null;
+    const TOTAL_MS = 7 * 60 * 1000;
+
     function show(n) {
       i = (n + slides.length) % slides.length;
       slides.forEach((s, idx) => s.classList.toggle("active", idx === i));
       bar.style.width = ((i + 1) / slides.length * 100) + "%";
-      document.title = "Remedy — " + (slides[i].dataset.title || "Pitch");
+      document.title = "Rxemedy — " + (slides[i].dataset.title || "Pitch");
+      notesEl.textContent = "";
+      const note = slides[i].dataset.notes || "";
+      notesEl.innerHTML = "<strong>Say / do</strong><br>" + note;
+      if (voice && !voice.paused && i !== 4) voice.pause();
     }
+
+    function fmt(ms) {
+      const left = Math.max(0, TOTAL_MS - ms);
+      const m = Math.floor(left / 60000);
+      const s = Math.floor((left % 60000) / 1000);
+      return m + ":" + String(s).padStart(2, "0");
+    }
+
+    function tickTimer(now) {
+      if (timerStart == null) return;
+      const elapsed = now - timerStart;
+      timerEl.textContent = fmt(elapsed);
+      if (elapsed >= TOTAL_MS) {
+        timerEl.textContent = "0:00";
+        timerEl.style.color = "#ff6961";
+        return;
+      }
+      timerRAF = requestAnimationFrame(tickTimer);
+    }
+
+    function toggleTimer() {
+      if (timerStart == null) {
+        timerStart = performance.now();
+        timerEl.style.color = "#64b5ff";
+        timerRAF = requestAnimationFrame(tickTimer);
+      } else {
+        cancelAnimationFrame(timerRAF);
+        timerStart = null;
+        timerEl.textContent = "7:00";
+        timerEl.style.color = "rgba(255,255,255,0.7)";
+      }
+    }
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") { e.preventDefault(); show(i + 1); }
       if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); show(i - 1); }
       if (e.key === "Home") show(0);
       if (e.key === "End") show(slides.length - 1);
+      if (e.key === "n" || e.key === "N") { notesOn = !notesOn; notesEl.classList.toggle("show", notesOn); }
+      if (e.key === "t" || e.key === "T") toggleTimer();
       if (e.key === "f" || e.key === "F") {
         if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
         else document.exitFullscreen?.();
       }
     });
+
     document.getElementById("deck").addEventListener("click", (e) => {
-      if (e.target.closest("a, button")) return;
+      if (e.target.closest("a, button, audio")) return;
       const mid = window.innerWidth / 2;
       show(e.clientX > mid ? i + 1 : i - 1);
     });
+
+    playBtn?.addEventListener("click", () => {
+      if (!voice) return;
+      if (voice.paused) { voice.play(); playBtn.textContent = "❚❚ Pause"; }
+      else { voice.pause(); playBtn.textContent = "▶ Play Arabic original"; }
+    });
+    voice?.addEventListener("ended", () => { playBtn.textContent = "▶ Play Arabic original"; });
+
     show(0);
   </script>
 </body>
