@@ -184,22 +184,35 @@
     ol, ul { padding-left: 1.15rem; }
     li { margin: 0.35rem 0; line-height: 1.4; }
     .phones {
-      display: flex;
-      gap: 0.65rem;
-      justify-content: center;
-      align-items: flex-end;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
       flex: 1;
       min-height: 0;
+      width: 100%;
+      align-content: stretch;
     }
     .phones img, .shot {
-      height: min(58vh, 520px);
-      width: auto;
-      max-width: 100%;
-      object-fit: cover;
-      object-position: top;
+      width: 100%;
+      height: 100%;
+      min-height: min(48vh, 460px);
+      max-height: min(58vh, 540px);
+      object-fit: contain;
+      object-position: top center;
       border-radius: 18px;
       box-shadow: 0 18px 40px rgba(0,0,0,0.16);
       background: #111;
+    }
+    .card.fill {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 0.85rem;
+    }
+    .row.equal > .col > .card,
+    .row.equal > .col > .steps {
+      flex: 1;
     }
     .shot-grid {
       display: grid;
@@ -211,14 +224,20 @@
     }
     .shot-grid img {
       width: 100%;
-      height: min(58vh, 560px);
-      min-height: 280px;
+      height: min(62vh, 600px);
+      min-height: 300px;
       object-fit: contain;
       object-position: top center;
       border-radius: 16px;
       box-shadow: 0 12px 28px rgba(0,0,0,0.12);
       background: #111;
       transition: transform 0.35s ease;
+    }
+    .slide:has(.shot-grid) {
+      gap: 0.75rem;
+    }
+    .slide:has(.shot-grid) > .rise {
+      flex: 0 0 auto;
     }
     .slide.active .shot-grid img:nth-child(1) { animation: rise 0.5s ease both; }
     .slide.active .shot-grid img:nth-child(2) { animation: rise 0.55s ease 0.05s both; }
@@ -241,8 +260,8 @@
       max-width: none;
     }
     .slide.hero-fill {
-      justify-content: center;
-      gap: 1.5rem;
+      justify-content: space-between;
+      gap: 1.25rem;
     }
     .slide.hero-fill .hero-main {
       display: grid;
@@ -451,19 +470,19 @@
         <div class="eyebrow">01 · Background · 25% <span class="clock">0:15–0:55</span></div>
         <h2 style="margin-top:0.6rem;">When a country breaks down, normal things stop working.</h2>
       </div>
-      <div class="row rise-2">
+      <div class="row equal rise-2">
         <div class="col">
-          <div class="card">
+          <div class="card fill">
             <div class="label">Lebanon collapse</div>
             <p class="quote" style="max-width:22ch;">Banks. Imports. Trust. Then the pharmacies.</p>
-            <p class="muted" style="margin-top:0.75rem;">I’m a pharmacist. People already message me about medicine problems — brand ↔ generic is the job.</p>
+            <p class="muted">I’m a pharmacist. People already message me about medicine problems — brand ↔ generic is the job.</p>
           </div>
         </div>
         <div class="col">
-          <div class="card" style="flex:1; background:linear-gradient(160deg,#e3eefb,#fff);">
+          <div class="card fill" style="background:linear-gradient(160deg,#e3eefb,#fff);">
             <div class="label">The lived fact</div>
             <div class="kpi">Massive drug shortages</div>
-            <p class="muted" style="margin-top:0.75rem;">Not a UX problem. A broken country making care disappear from shelves.</p>
+            <p class="muted">Not a UX problem. A broken country making care disappear from shelves.</p>
           </div>
         </div>
       </div>
@@ -476,9 +495,9 @@
         <div class="eyebrow">02 · Why the shortage <span class="clock">0:55–1:35</span></div>
         <h2 style="margin-top:0.55rem;">Supply chains break. Shelves empty. Surplus traps at home.</h2>
       </div>
-      <div class="row rise-2">
+      <div class="row equal rise-2">
         <div class="col">
-          <ol class="steps">
+          <ol class="steps" style="height:100%;">
             <li><div><strong>Country breaks down</strong><div class="muted">Currency, imports, institutions fail</div></div></li>
             <li><div><strong>Medicine supply chains get interrupted</strong><div class="muted">Pharmacies can’t restock — many sit empty</div></div></li>
             <li><div><strong>Fear → stockpiling</strong><div class="muted">Sealed surplus locked in cabinets</div></div></li>
@@ -486,10 +505,10 @@
           </ol>
         </div>
         <div class="col">
-          <div class="card" style="flex:1;">
+          <div class="card fill">
             <div class="label">Causal punch</div>
             <p class="quote">Crisis breaks the supply chain → fear fills cabinets → neighbors search WhatsApp for a brand name.</p>
-            <p class="muted" style="margin-top:1rem;">That leads to Rxemedy.</p>
+            <p class="muted">That leads to Rxemedy.</p>
           </div>
         </div>
       </div>
@@ -518,23 +537,23 @@
         <div class="eyebrow">04 · Field proof · Share <span class="clock">1:55–2:20</span></div>
         <h2 style="margin-top:0.55rem;">And people have surplus — with nowhere to give it.</h2>
       </div>
-      <div class="row rise-2" style="align-items:stretch;">
-        <div class="col" style="flex:1.15;">
-          <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+      <div class="row equal rise-2" style="align-items:stretch; min-height:0;">
+        <div class="col" style="flex:1.05;">
+          <div class="card fill">
             <div class="label">Voice testimony · translated</div>
             <p class="quote">
               “I couldn’t find medicine for my family — and at the same time I had so much unused medicine at home. Heart meds from Turkey, about <em>$200</em>. We looked for someone to take the surplus. Nobody would. This idea? Yes.”
             </p>
-            <div class="audio-box">
+            <div class="audio-box" style="margin-top:auto;">
               <button class="cta" type="button" id="playVoice">▶ Play Arabic original</button>
               <audio id="voice" preload="metadata" src="assets/voice-testimony.mp3"></audio>
             </div>
           </div>
         </div>
-        <div class="col" style="flex:0.85;">
-          <div class="phones" style="height:100%; justify-content:center; gap:0.75rem;">
-            <img class="shot" style="height:min(52vh,480px);" src="assets/testimony/IMG-20261203-WA0124.jpg" alt="Janumet pack shared in chat" />
-            <img class="shot" style="height:min(52vh,480px);" src="assets/testimony/IMG-20261203-WA0121.jpg" alt="Asking for Salbutamol inhaler" />
+        <div class="col" style="flex:0.95;">
+          <div class="phones">
+            <img class="shot" src="assets/testimony/IMG-20261203-WA0124.jpg" alt="Janumet pack shared in chat" />
+            <img class="shot" src="assets/testimony/IMG-20261203-WA0121.jpg" alt="Asking for Salbutamol inhaler" />
           </div>
         </div>
       </div>
