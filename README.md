@@ -37,6 +37,16 @@ only offers approved by the AI checker (and, next, trusted by pharmacists).
 
 Schema details: [NIP.md](NIP.md).
 
+## Apple-style UI mock (this PR)
+
+Prototype screens for Share, Browse (list/map), Need (scan + type), Nostr login, and FAQ live in [`ui-mock/`](ui-mock/).
+
+```sh
+cd ui-mock && npm install && npm run dev
+```
+
+---
+
 ## Run it
 
 ```sh
