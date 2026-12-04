@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CircleMarker,
   MapContainer,
@@ -11,7 +11,29 @@ import {
 import type { ImpactCity } from "@/lib/stats-data";
 import "leaflet/dist/leaflet.css";
 
-function FitOrFocus({
+function InitialFit({ cities }: { cities: ImpactCity[] }) {
+  const map = useMap();
+  const didFit = useRef(false);
+
+  useEffect(() => {
+    if (didFit.current || cities.length === 0) return;
+    didFit.current = true;
+    const lats = cities.map((c) => c.lat);
+    const lngs = cities.map((c) => c.lng);
+    map.fitBounds(
+      [
+        [Math.min(...lats) - 6, Math.min(...lngs) - 10],
+        [Math.max(...lats) + 6, Math.max(...lngs) + 10],
+      ],
+      { padding: [36, 36], animate: false },
+    );
+  }, [cities, map]);
+
+  return null;
+}
+
+/** Soft pan toward selection without stealing the user's zoom level. */
+function PanToSelection({
   cities,
   focusId,
 }: {
@@ -19,25 +41,14 @@ function FitOrFocus({
   focusId: string | null;
 }) {
   const map = useMap();
+  const prev = useRef<string | null>(null);
 
   useEffect(() => {
-    if (focusId) {
-      const city = cities.find((c) => c.id === focusId);
-      if (city) {
-        map.flyTo([city.lat, city.lng], 6, { duration: 0.85 });
-      }
-      return;
-    }
-    if (cities.length === 0) return;
-    const lats = cities.map((c) => c.lat);
-    const lngs = cities.map((c) => c.lng);
-    map.fitBounds(
-      [
-        [Math.min(...lats) - 8, Math.min(...lngs) - 8],
-        [Math.max(...lats) + 8, Math.max(...lngs) + 8],
-      ],
-      { padding: [28, 28], animate: true },
-    );
+    if (!focusId || focusId === prev.current) return;
+    prev.current = focusId;
+    const city = cities.find((c) => c.id === focusId);
+    if (!city) return;
+    map.panTo([city.lat, city.lng], { animate: true, duration: 0.45 });
   }, [cities, focusId, map]);
 
   return null;
@@ -46,11 +57,16 @@ function FitOrFocus({
 function ZoomControls() {
   const map = useMap();
   return (
-    <div className="absolute bottom-3 right-3 z-[1000] flex flex-col gap-1.5">
+    <div className="absolute bottom-3 right-3 z-[1100] flex flex-col gap-1.5">
       {[
         { label: "+", action: () => map.zoomIn() },
         { label: "−", action: () => map.zoomOut() },
-        { label: "⟲", action: () => map.setView([20, 10], 2) },
+        {
+          label: "⟲",
+          action: () => {
+            map.setView([20, 10], 2);
+          },
+        },
       ].map((btn) => (
         <button
           key={btn.label}
@@ -63,6 +79,41 @@ function ZoomControls() {
         </button>
       ))}
     </div>
+  );
+}
+
+function CityMarker({
+  city,
+  active,
+  onSelect,
+}: {
+  city: ImpactCity;
+  active: boolean;
+  onSelect: (id: string) => void;
+}) {
+  const radius = 6 + Math.min(14, (city.shared + city.needed) / 80);
+  return (
+    <CircleMarker
+      key={`${city.id}-${active ? "on" : "off"}`}
+      center={[city.lat, city.lng]}
+      radius={radius}
+      pathOptions={{
+        color: active ? "#0071e3" : "#1d1d1f",
+        weight: active ? 3 : 1.5,
+        fillColor: active ? "#0071e3" : "#34c759",
+        fillOpacity: active ? 0.9 : 0.55,
+        className: "mm-map-marker",
+      }}
+      eventHandlers={{
+        click: () => onSelect(city.id),
+      }}
+    >
+      <Tooltip direction="top" offset={[0, -8]} opacity={1}>
+        <span className="text-[12px] font-semibold">
+          {city.city} · {city.shared} shared
+        </span>
+      </Tooltip>
+    </CircleMarker>
   );
 }
 
@@ -105,50 +156,32 @@ export function WorldImpactMap({
         minZoom={2}
         maxZoom={8}
         scrollWheelZoom
-        className="h-full w-full [&_.leaflet-control-attribution]:hidden [&_.leaflet-control-zoom]:hidden"
+        className="relative z-0 h-full w-full [&_.leaflet-control-attribution]:text-[10px] [&_.leaflet-control-zoom]:hidden"
         style={{ background: "#d7e4f0" }}
       >
         <TileLayer
           attribution="Tiles &copy; Esri — Source: Esri, TomTom, FAO, NOAA, USGS"
           url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}"
         />
-        <FitOrFocus cities={cities} focusId={selectedId} />
+        <InitialFit cities={cities} />
+        <PanToSelection cities={cities} focusId={selectedId} />
         <ZoomControls />
-        {cities.map((city) => {
-          const active = city.id === selectedId;
-          const radius = 6 + Math.min(14, (city.shared + city.needed) / 80);
-          return (
-            <CircleMarker
-              key={city.id}
-              center={[city.lat, city.lng]}
-              radius={radius}
-              pathOptions={{
-                color: active ? "#0071e3" : "#1d1d1f",
-                weight: active ? 3 : 1.5,
-                fillColor: active ? "#0071e3" : "#34c759",
-                fillOpacity: active ? 0.85 : 0.55,
-                className: "mm-map-marker",
-              }}
-              eventHandlers={{
-                click: () => onSelect(city.id),
-              }}
-            >
-              <Tooltip direction="top" offset={[0, -8]} opacity={1} permanent={active}>
-                <span className="text-[12px] font-semibold">
-                  {city.city} · {city.shared} shared
-                </span>
-              </Tooltip>
-            </CircleMarker>
-          );
-        })}
+        {cities.map((city) => (
+          <CityMarker
+            key={city.id}
+            city={city}
+            active={city.id === selectedId}
+            onSelect={onSelect}
+          />
+        ))}
       </MapContainer>
 
-      <div className="pointer-events-none absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1.5 text-[12px] font-semibold text-[var(--mm-ink)] shadow-sm backdrop-blur">
+      <div className="pointer-events-none absolute left-3 top-3 z-[1200] rounded-full bg-white/95 px-3 py-1.5 text-[12px] font-semibold text-[var(--mm-ink)] shadow-sm backdrop-blur">
         World · zoom &amp; pan · fuzzy cities
       </div>
 
       {selected && (
-        <div className="absolute bottom-3 left-3 max-w-[220px] rounded-2xl bg-white/95 px-3 py-2.5 shadow-[var(--mm-shadow)] ring-1 ring-black/[0.06] backdrop-blur mm-enter">
+        <div className="pointer-events-none absolute bottom-3 left-3 z-[1200] max-w-[220px] rounded-2xl bg-white/95 px-3 py-2.5 shadow-[var(--mm-shadow)] ring-1 ring-black/[0.06] backdrop-blur">
           <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--mm-blue)]">
             Hotspot
           </div>
