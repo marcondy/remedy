@@ -108,3 +108,23 @@ body {
   background-size: 400% 100%;
   animation: mm-shimmer 1.35s ease infinite;
 }
+
+/* Leaflet map fills its rounded parent */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  font: inherit;
+  background: #d7e4f0;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  box-shadow: var(--mm-shadow-lg);
+}
+
+.leaflet-tooltip {
+  border: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  box-shadow: var(--mm-shadow);
+}

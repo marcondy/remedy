@@ -9,6 +9,7 @@ import {
   type NostrSession,
 } from "@/components/NostrLogin";
 import { PackPhoto } from "@/components/PackPhoto";
+import { StatsDashboard } from "@/components/StatsDashboard";
 import {
   Card,
   Field,
@@ -21,6 +22,7 @@ import {
 
 type Screen =
   | "home"
+  | "stats"
   | "share-capture"
   | "share-analyzing"
   | "share-review"
@@ -99,6 +101,14 @@ export default function RemedyApp() {
     setScreen("need-detail");
   };
 
+  if (screen === "stats") {
+    return (
+      <div className="min-h-screen pb-8">
+        <StatsDashboard onBack={() => setScreen("home")} />
+      </div>
+    );
+  }
+
   return (
     <div className="px-4 py-8 sm:py-12">
       <div className="mx-auto mb-8 max-w-xl text-center mm-enter">
@@ -111,6 +121,13 @@ export default function RemedyApp() {
         <p className="mx-auto mt-2 max-w-md text-[17px] leading-snug text-[var(--mm-muted)]">
           Share sealed surplus, browse the board, or find the same molecule nearby.
         </p>
+        <button
+          type="button"
+          onClick={() => setScreen("stats")}
+          className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-[14px] font-semibold text-[var(--mm-blue)] shadow-[var(--mm-shadow)] ring-1 ring-black/[0.04] transition hover:-translate-y-0.5"
+        >
+          Impact dashboard →
+        </button>
       </div>
 
       <PhoneShell
@@ -129,6 +146,7 @@ export default function RemedyApp() {
             onShare={() => setScreen("share-capture")}
             onNeed={() => setScreen("need-search")}
             onBrowse={() => setScreen("browse")}
+            onStats={() => setScreen("stats")}
           />
         )}
         {screen === "share-capture" && (
@@ -314,12 +332,14 @@ function Home({
   onShare,
   onNeed,
   onBrowse,
+  onStats,
 }: {
   nostrSession: NostrSession | null;
   onConnectNostr: () => void;
   onShare: () => void;
   onNeed: () => void;
   onBrowse: () => void;
+  onStats: () => void;
 }) {
   return (
     <div className="flex min-h-full flex-col px-5 pb-8">
@@ -409,6 +429,27 @@ function Home({
                 </p>
               </div>
               <span className="mt-1 text-[22px] text-white/80 transition group-hover:translate-x-0.5">
+                →
+              </span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={onStats}
+            className="group w-full rounded-[28px] bg-gradient-to-br from-[rgba(0,113,227,0.12)] to-white p-4 text-left shadow-[var(--mm-shadow)] ring-1 ring-black/[0.04] transition hover:-translate-y-0.5"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--mm-blue)]">
+                  Impact
+                </div>
+                <div className="mt-1 text-[20px] font-semibold tracking-tight">Dashboard &amp; achievements</div>
+                <p className="mt-1 text-[14px] text-[var(--mm-muted)]">
+                  World map · who shared · who needs · celebrate wins.
+                </p>
+              </div>
+              <span className="mt-1 text-[22px] text-[var(--mm-blue)] transition group-hover:translate-x-0.5">
                 →
               </span>
             </div>
