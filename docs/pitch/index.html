@@ -103,18 +103,18 @@
     }
     .slide.dark .clock { background: rgba(64,156,255,0.18); color: #9ecfff; }
     h1 {
-      font-size: clamp(2.2rem, 5.4vw, 3.8rem);
+      font-size: clamp(2.4rem, 5.6vw, 4rem);
       line-height: 1.05;
       font-weight: 750;
-      max-width: 16ch;
+      max-width: min(22ch, 92%);
     }
     h2 {
-      font-size: clamp(1.7rem, 3.8vw, 2.7rem);
+      font-size: clamp(1.85rem, 4vw, 3rem);
       line-height: 1.12;
       font-weight: 720;
-      max-width: 22ch;
+      max-width: min(28ch, 92%);
     }
-    .muted { color: var(--muted); font-size: 1.05rem; line-height: 1.45; max-width: 48ch; }
+    .muted { color: var(--muted); font-size: 1.08rem; line-height: 1.45; max-width: min(62ch, 92%); }
     .brand-row {
       display: flex;
       align-items: center;
@@ -204,15 +204,16 @@
     .shot-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 0.65rem;
+      gap: 0.75rem;
       flex: 1;
       min-height: 0;
+      align-content: stretch;
     }
     .shot-grid img {
       width: 100%;
       height: 100%;
-      min-height: 180px;
-      max-height: min(42vh, 360px);
+      min-height: min(48vh, 460px);
+      max-height: none;
       object-fit: cover;
       object-position: top;
       border-radius: 16px;
@@ -224,10 +225,46 @@
     .slide.active .shot-grid img:nth-child(3) { animation: rise 0.6s ease 0.1s both; }
     .slide.active .shot-grid img:nth-child(4) { animation: rise 0.65s ease 0.15s both; }
     .quote {
-      font-size: clamp(1.15rem, 2.3vw, 1.7rem);
+      font-size: clamp(1.2rem, 2.4vw, 1.85rem);
       line-height: 1.35;
       font-weight: 650;
-      max-width: 34ch;
+      max-width: min(42ch, 100%);
+    }
+    .slide > .rise,
+    .slide > .rise-2,
+    .slide > .rise-3 {
+      width: 100%;
+      max-width: 72rem;
+    }
+    .slide.hero-fill {
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    .slide.hero-fill .hero-main {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(1.25rem, 3vw, 2.5rem);
+      align-items: center;
+      flex: 1;
+      width: 100%;
+      max-width: 72rem;
+    }
+    .hero-panel {
+      border-radius: 28px;
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.85rem;
+    }
+    .hero-panel .stat {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      color: #64b5ff;
     }
     .pill {
       display: inline-flex;
@@ -356,11 +393,15 @@
       color: var(--blue);
     }
     .slide.dark .kpi { color: #64b5ff; }
+    @media (max-width: 1100px) {
+      .slide.hero-fill .hero-main { grid-template-columns: 1fr; }
+    }
     @media (max-width: 900px) {
       .row { flex-direction: column; }
       .grid-2, .grid-3, .shot-grid { grid-template-columns: 1fr 1fr; }
       .phones img, .shot { height: min(36vh, 320px); }
-      h1 { max-width: none; }
+      .shot-grid img { min-height: min(34vh, 280px); }
+      h1, h2 { max-width: none; }
       .notes { max-width: calc(100vw - 2rem); }
     }
   </style>
@@ -370,24 +411,34 @@
   <div class="deck" id="deck">
 
     <!-- 0 TITLE -->
-    <section class="slide dark active pulse-bg" data-title="Title" data-notes="Open with brand. Pause. You’re Marcel, pharmacist. 7 minutes. Demo is half the clock.">
-      <div class="rise">
-        <div class="eyebrow">AI Hack for Freedom IV · Presidio Bitcoin · SF <span class="clock">0:00–0:15</span></div>
-        <div class="brand-row" style="margin-top:1.4rem;">
-          <img class="brand-mark" src="assets/brand/icon.svg" alt="Rxemedy" />
-          <div>
-            <div class="wordmark">R<span class="x">x</span>emedy</div>
-            <div class="tagline">Medicine, shared in a crisis.</div>
+    <section class="slide dark active pulse-bg hero-fill" data-title="Title" data-notes="Open with brand. Pause. You’re Marcel, pharmacist. 7 minutes. Demo is half the clock.">
+      <div class="eyebrow rise">AI Hack for Freedom IV · Presidio Bitcoin · SF <span class="clock">0:00–0:15</span></div>
+      <div class="hero-main rise-2">
+        <div>
+          <div class="brand-row">
+            <img class="brand-mark" src="assets/brand/icon.svg" alt="Rxemedy" />
+            <div>
+              <div class="wordmark">R<span class="x">x</span>emedy</div>
+              <div class="tagline">Medicine, shared in a crisis.</div>
+            </div>
           </div>
+          <p class="muted" style="margin-top:1.35rem;">
+            Sealed surplus → AI check → board nobody can delete → match the molecule → contact nearby.
+          </p>
+          <p style="margin-top:1.35rem;"><span class="pill">Captain Marcel Younes · Pharmacist</span></p>
+          <p class="big-url" style="margin-top:1.5rem;">rxemedy.net</p>
         </div>
-        <p class="muted" style="margin-top:1.25rem; max-width:40ch;">
-          Sealed surplus → AI check → board nobody can delete → match the molecule → contact nearby.
-        </p>
-        <p style="margin-top:1.5rem;"><span class="pill">Captain Marcel Younes · Pharmacist</span></p>
+        <div class="hero-panel pop">
+          <div class="label">Remember this</div>
+          <div class="stat">Molecule, not brand.</div>
+          <p class="muted">Facebook finds a box. Rxemedy finds the molecule.</p>
+          <div class="label" style="margin-top:0.5rem;">Clock rule</div>
+          <p class="muted" style="max-width:none;">Background 25% · <strong style="color:#fff;">Demo 50%</strong> · Review 25%</p>
+        </div>
       </div>
       <div class="footer-bar">
         <span class="brand-foot">rxemedy.net</span>
-        <span>Facebook finds a box. Remedy finds the molecule.</span>
+        <span>7 minutes · Lewin formula</span>
       </div>
     </section>
 
@@ -413,7 +464,7 @@
           </div>
         </div>
       </div>
-      <div class="footer-bar"><span class="brand-foot">Rxemedy</span><span>Coach: start with the breakdown</span></div>
+      <div class="footer-bar"><span class="brand-foot">rxemedy.net</span><span>Coach: start with the breakdown</span></div>
     </section>
 
     <!-- 2 WHY SHORTAGE -->
@@ -435,11 +486,11 @@
           <div class="card" style="flex:1;">
             <div class="label">Causal punch</div>
             <p class="quote">Crisis breaks the supply chain → fear fills cabinets → neighbors search WhatsApp for a brand name.</p>
-            <p class="muted" style="margin-top:1rem;">That leads to Remedy.</p>
+            <p class="muted" style="margin-top:1rem;">That leads to Rxemedy.</p>
           </div>
         </div>
       </div>
-      <div class="footer-bar"><span class="brand-foot">Rxemedy</span><span>Lewin: uncover the problem → lead to the solution</span></div>
+      <div class="footer-bar"><span class="brand-foot">rxemedy.net</span><span>Lewin: uncover the problem → lead to the solution</span></div>
     </section>
 
     <!-- 3 NEED TESTIMONY -->
@@ -455,7 +506,7 @@
         <img src="assets/testimony/IMG-20261203-WA0136.jpg" alt="Group: where can we find Cynt moxonidine?" />
         <img src="assets/testimony/IMG-20261203-WA0132.jpg" alt="Group: any idea if this medication is available" />
       </div>
-      <div class="footer-bar"><span class="brand-foot">Rxemedy</span><span>“وين ممكن نلاقي هيدا الدوا؟” — Where can we find this medicine?</span></div>
+      <div class="footer-bar"><span class="brand-foot">rxemedy.net</span><span>“وين ممكن نلاقي هيدا الدوا؟” — Where can we find this medicine?</span></div>
     </section>
 
     <!-- 4 SHARE VOICE TESTIMONY -->
@@ -464,11 +515,11 @@
         <div class="eyebrow">04 · Field proof · Share <span class="clock">1:55–2:20</span></div>
         <h2 style="margin-top:0.55rem;">And people have surplus — with nowhere to give it.</h2>
       </div>
-      <div class="row rise-2">
-        <div class="col">
-          <div class="card">
+      <div class="row rise-2" style="align-items:stretch;">
+        <div class="col" style="flex:1.15;">
+          <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:center;">
             <div class="label">Voice testimony · translated</div>
-            <p class="quote" style="max-width:32ch;">
+            <p class="quote">
               “I couldn’t find medicine for my family — and at the same time I had so much unused medicine at home. Heart meds from Turkey, about <em>$200</em>. We looked for someone to take the surplus. Nobody would. This idea? Yes.”
             </p>
             <div class="audio-box">
@@ -477,10 +528,10 @@
             </div>
           </div>
         </div>
-        <div class="col">
-          <div class="phones" style="justify-content:flex-start; gap:0.75rem;">
-            <img class="shot" src="assets/testimony/IMG-20261203-WA0124.jpg" alt="Janumet pack shared in chat" />
-            <img class="shot" src="assets/testimony/IMG-20261203-WA0121.jpg" alt="Asking for Salbutamol inhaler" />
+        <div class="col" style="flex:0.85;">
+          <div class="phones" style="height:100%; justify-content:center; gap:0.75rem;">
+            <img class="shot" style="height:min(52vh,480px);" src="assets/testimony/IMG-20261203-WA0124.jpg" alt="Janumet pack shared in chat" />
+            <img class="shot" style="height:min(52vh,480px);" src="assets/testimony/IMG-20261203-WA0121.jpg" alt="Asking for Salbutamol inhaler" />
           </div>
         </div>
       </div>
@@ -488,10 +539,10 @@
     </section>
 
     <!-- 5 INTRODUCE -->
-    <section class="slide" data-title="Introduce" data-notes="One breath: Introducing Remedy — it solves this. Photo sealed pack → AI → Nostr board → molecule match → contact. Fuzzy area. Pharmacist trust.">
+    <section class="slide" data-title="Introduce" data-notes="One breath: Introducing Rxemedy — it solves this. Photo sealed pack → AI → Nostr board → molecule match → contact. Fuzzy area. Pharmacist trust.">
       <div class="rise">
         <div class="eyebrow">05 · Introduce <span class="clock">2:20–2:45</span></div>
-        <h2 style="margin-top:0.55rem;">Introducing Remedy — it solves this problem</h2>
+        <h2 style="margin-top:0.55rem;">Introducing Rxemedy — it solves this problem</h2>
         <p class="muted" style="margin-top:0.4rem;">Photo never goes on the board. AI extracts the molecule. Relays carry the offer. Nobody can delete it.</p>
       </div>
       <div class="grid-2 rise-2" style="flex:1; align-content:center;">
@@ -533,7 +584,7 @@
         <li><div>Match on molecule · strength · form · distance</div></li>
         <li><div>Open contact — without an exact home pin</div></li>
       </ol>
-      <div class="footer-bar"><span class="brand-foot">Rxemedy</span><span>Coach: describe, then show</span></div>
+      <div class="footer-bar"><span class="brand-foot">rxemedy.net</span><span>Coach: describe, then show</span></div>
     </section>
 
     <!-- 7 DEMO -->
@@ -543,24 +594,24 @@
         <h2 style="margin-top:0.55rem;">Panadol need → Febradol surplus</h2>
       </div>
       <div class="row rise-2">
-        <div class="col">
+        <div class="col" style="flex:1.2;">
           <div class="card" style="flex:1;">
             <div class="label">Demo beats — only these</div>
             <ol class="steps">
-              <li><div>Open <strong>rxemedy.net</strong></div></li>
-              <li><div>Have: photo → AI → Post</div></li>
-              <li><div>Need: type Panadol → match</div></li>
-              <li><div>Contact nearby</div></li>
+              <li><div>Open live site → Have: photo → AI → Post</div></li>
+              <li><div>Need: type Panadol → molecule match</div></li>
+              <li><div>Contact nearby · fuzzy city</div></li>
               <li><div>Blocked listing fails (safety)</div></li>
             </ol>
-            <a class="cta" href="https://rxemedy.net" target="_blank" rel="noopener">Open live site →</a>
+            <a class="cta" href="https://rxemedy.net" target="_blank" rel="noopener">Launch rxemedy.net →</a>
           </div>
         </div>
-        <div class="col">
-          <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:center; background:linear-gradient(165deg,#0b0b0c,#1c1c1e); color:#f5f5f7; border:none;">
+        <div class="col" style="flex:0.8;">
+          <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:1rem; background:linear-gradient(165deg,#0b0b0c,#1c1c1e); color:#f5f5f7; border:none;">
             <div class="label" style="color:#98989f;">Stage cue</div>
-            <p class="quote" style="color:#fff; max-width:14ch;">Stop talking. Show the thing.</p>
-            <p style="margin-top:1rem; color:#a1a1a6;">Lewin’s rule: under-practiced demos lose. Protect this block.</p>
+            <p class="quote" style="color:#fff; max-width:16ch;">Stop talking. Show the thing.</p>
+            <p style="color:#a1a1a6;">Protect ~2.5 minutes. Under-practiced demos lose.</p>
+            <div class="big-url" style="font-size:1.6rem;">rxemedy.net</div>
           </div>
         </div>
       </div>
@@ -581,7 +632,7 @@
           Board Meta can’t delete. City — not a home pin. Pharmacist in the trust loop. Molecule — not brand.
         </p>
       </div>
-      <div class="footer-bar"><span class="brand-foot">Rxemedy</span><span>Coach: “Repeat. Repeat.” Then why it matters</span></div>
+      <div class="footer-bar"><span class="brand-foot">rxemedy.net</span><span>Coach: “Repeat. Repeat.” Then why it matters</span></div>
     </section>
 
     <!-- 9 WHY + FUTURE -->
@@ -610,7 +661,7 @@
           </ul>
         </div>
       </div>
-      <div class="footer-bar"><span class="brand-foot">Rxemedy</span><span>Expansion last — per coaching call</span></div>
+      <div class="footer-bar"><span class="brand-foot">rxemedy.net</span><span>Expansion last — per coaching call</span></div>
     </section>
 
     <!-- 10 CLOSE -->
@@ -618,12 +669,12 @@
       <div class="rise">
         <div class="eyebrow">10 · Close <span class="clock">6:40–7:00</span></div>
         <h1 style="max-width:16ch; margin-top:1rem;">Right to basic care shouldn’t depend on a brand name on an empty shelf.</h1>
-        <p class="muted" style="margin-top:1.1rem; max-width:40ch;">
-          Or a Facebook page Meta can delete. Remedy makes sealed equivalents findable — safely —
+        <p class="muted" style="margin-top:1.1rem;">
+          Or a Facebook page Meta can delete. Rxemedy makes sealed equivalents findable — safely —
           with pharmacist-verified trust and a board nobody can erase.
         </p>
         <p style="margin-top:1.75rem; font-size:1.35rem; font-weight:750; color:#64b5ff;">
-          Facebook finds a box. Remedy finds the molecule.
+          Facebook finds a box. Rxemedy finds the molecule.
         </p>
         <p class="big-url" style="margin-top:1.5rem;">rxemedy.net</p>
       </div>
