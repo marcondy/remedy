@@ -128,3 +128,13 @@ body {
   padding: 4px 10px;
   box-shadow: var(--mm-shadow);
 }
+
+.leaflet-interactive.mm-map-marker,
+path.mm-map-marker {
+  outline: none;
+}
+
+.leaflet-container:focus,
+.leaflet-container .leaflet-interactive:focus {
+  outline: none;
+}

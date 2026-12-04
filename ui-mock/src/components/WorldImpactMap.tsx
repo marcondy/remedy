@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import {
   CircleMarker,
   MapContainer,
-  Popup,
   TileLayer,
   Tooltip,
   useMap,
@@ -110,8 +109,8 @@ export function WorldImpactMap({
         style={{ background: "#d7e4f0" }}
       >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a>'
-          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         <FitOrFocus cities={cities} focusId={selectedId} />
         <ZoomControls />
@@ -128,25 +127,17 @@ export function WorldImpactMap({
                 weight: active ? 3 : 1.5,
                 fillColor: active ? "#0071e3" : "#34c759",
                 fillOpacity: active ? 0.85 : 0.55,
+                className: "mm-map-marker",
               }}
               eventHandlers={{
                 click: () => onSelect(city.id),
               }}
             >
-              <Tooltip direction="top" offset={[0, -6]} opacity={1}>
+              <Tooltip direction="top" offset={[0, -8]} opacity={1} permanent={active}>
                 <span className="text-[12px] font-semibold">
                   {city.city} · {city.shared} shared
                 </span>
               </Tooltip>
-              <Popup>
-                <div className="min-w-[140px] text-[13px]">
-                  <div className="font-semibold">{city.city}</div>
-                  <div className="text-[var(--mm-muted)]">{city.country}</div>
-                  <div className="mt-1">Shared {city.shared}</div>
-                  <div>Needed {city.needed}</div>
-                  <div>Matched {city.matched}</div>
-                </div>
-              </Popup>
             </CircleMarker>
           );
         })}

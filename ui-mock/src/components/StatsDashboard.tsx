@@ -95,9 +95,9 @@ function Donut({ pct, label, delay = 0 }: { pct: number; label: string; delay?: 
 
 function ActivityChart() {
   const max = Math.max(...WEEKLY_ACTIVITY.flatMap((w) => [w.shared, w.needed]));
-  const w = 320;
+  const w = 360;
   const h = 140;
-  const pad = 12;
+  const pad = 8;
   const sharedPath = WEEKLY_ACTIVITY.map((pt, i) => {
     const x = pad + (i / (WEEKLY_ACTIVITY.length - 1)) * (w - pad * 2);
     const y = h - pad - (pt.shared / max) * (h - pad * 2);
@@ -253,9 +253,9 @@ export function StatsDashboard({ onBack }: { onBack: () => void }) {
       </div>
 
       {/* Map + country donuts */}
-      <div className="mt-4 grid gap-4 lg:grid-cols-[1.6fr_1fr]">
-        <div className="overflow-hidden rounded-[28px] bg-white p-3 shadow-[var(--mm-shadow)] ring-1 ring-black/[0.04] sm:p-4">
-          <div className="mb-3 flex items-center justify-between px-1">
+      <div className="mt-4 grid gap-4 lg:grid-cols-[1.6fr_1fr] lg:items-stretch">
+        <div className="flex min-h-[420px] flex-col overflow-hidden rounded-[28px] bg-white p-3 shadow-[var(--mm-shadow)] ring-1 ring-black/[0.04] sm:p-4 lg:min-h-0">
+          <div className="mb-3 flex shrink-0 items-center justify-between px-1">
             <div>
               <div className="text-[12px] font-semibold uppercase tracking-[0.08em] text-[var(--mm-blue)]">
                 World
@@ -268,7 +268,7 @@ export function StatsDashboard({ onBack }: { onBack: () => void }) {
             cities={IMPACT_CITIES}
             selectedId={selectedCity}
             onSelect={setSelectedCity}
-            className="h-[360px] sm:h-[420px]"
+            className="min-h-[360px] flex-1 sm:min-h-[400px]"
           />
         </div>
 
